@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-663-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6630",
+  "ontologySha256": "0fe62bf7f76862dac811690cc04f3bc9ecdd40451a61e83a3976faf6b45943b0",
+  "ontologyMetadataSha256": "355145687e4055cb3531479f4a2fdd5b4bb6d28b05298e26fd5020d8ce81d721",
+  "sdkTreeSha256": "9a92dbf9e86a6be5284015415a5a4636a9a2f505d9f6f4d69b075e2703319d0f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9760c873635e45a45beeb9e3115f8920e1ab0a041c0497d6444564babc082be2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d8a4f71ae6ffd99d0c714ffe4397b0ec2f76a502a35e6e17c860178c9a96a284"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fe00b4dbf512b11cfa5fa1242367ccb9a0a76227753af6887499f22cbb73993b"
+    },
+    {
+      "path": "sdk/ontology/actions/computeFeeAccrual.ts",
+      "sha256": "bf90c55c7a1dfd917c8fbd11cfed909b84cd123e00b5d4fd022cac5872c0a849"
+    },
+    {
+      "path": "sdk/ontology/actions/gateGovernanceDecision.ts",
+      "sha256": "5f19d546dfaa7f3382b42e7a694f1105411b9dd0011c3add312bf9c22295ec88"
+    },
+    {
+      "path": "sdk/ontology/actions/generateComplianceReport.ts",
+      "sha256": "9e312c242396b8e598b517226367a8bfe34a1e609f23e9890b591db2d54279eb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorIdentity.ts",
+      "sha256": "0c83ac31c0b7f8a800879856e4796c10b6366a4aa4e15421460ed7d5d981513e"
+    },
+    {
+      "path": "sdk/ontology/actions/sealDocumentCustody.ts",
+      "sha256": "aabe65ec8045e3082d0c1df197cd3641d84af3b3317d7f6114fe8134a0f63d4e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "504605997bcac2434ea092c6aa1039babedab3d4cbf6e0cf8ebe1ca2a3c15481"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "fb41da717d5a3551720a5b2f091b952a57b94bd43ffb49b200a315abb53b0a18"
+    },
+    {
+      "path": "sdk/ontology/objects/DocumentCustodyRecord.ts",
+      "sha256": "94e246c986dcbdf7a72577c26e84da923a24208cb494dd90cb36ce43c97da94d"
+    },
+    {
+      "path": "sdk/ontology/objects/FeeAccrualRecord.ts",
+      "sha256": "04674f2518e94964f5488c47475b677db7e233319b7e17d720e3f039a739caa1"
+    },
+    {
+      "path": "sdk/ontology/objects/FundMandate.ts",
+      "sha256": "288d6af20fb82249aa1447a7295284e6ce37d95df39fa1448383b21ee5eaf94f"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGateDecision.ts",
+      "sha256": "b73517f8dd90d80275aa4f85614a7024b05e8d7d4a5f4e1f7e01086b0866d183"
+    },
+    {
+      "path": "sdk/ontology/objects/GuidelineComplianceReport.ts",
+      "sha256": "ef5e3ddf6d4ddaf4d5b96d953ac01fe5760e2d114bfe306e44409cf639c93e0f"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentity.ts",
+      "sha256": "ecb38d0727c9a84b664a1fff25e6b5cae21a63c91c5c7b7abc272053a913a6a1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

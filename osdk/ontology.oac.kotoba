@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-6630
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fundmanagementactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6630")
+  (:iri-base "https://itonami.cloud/ns/fund-management-activities#")
+
+  (class :fund-management-activities/FundMandate
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/mandateId)
+    (:required [:fund-management-activities/mandateId :fund-management-activities/fundVehicleId :fund-management-activities/feeStructure :fund-management-activities/effectiveDate :fund-management-activities/expiryDate :fund-management-activities/isActive :fund-management-activities/decisionId])
+    (:invariant "A FundMandate must have exactly one active fee structure and cannot expire while accrual records exist.")
+    (:meaning "governed-artifact"))
+
+  (class :fund-management-activities/FeeAccrualRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/accrualId)
+    (:required [:fund-management-activities/accrualId :fund-management-activities/accrualPeriod :fund-management-activities/accruedAmount :fund-management-activities/accrualDate :fund-management-activities/isVerified :fund-management-activities/navBasis :fund-management-activities/mandateId])
+    (:invariant "FeeAccrualRecord.accruedAmount must be non-negative and derived from the fee_accrual WASM kernel output.")
+    (:meaning "computed-ledger-entry"))
+
+  (class :fund-management-activities/GuidelineComplianceReport
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/reportId)
+    (:required [:fund-management-activities/reportId :fund-management-activities/reportingPeriod :fund-management-activities/sectorConcentration :fund-management-activities/stageConcentration :fund-management-activities/isCompliant :fund-management-activities/generatedAt :fund-management-activities/mandateId])
+    (:invariant "GovernorGateDecision.decidedAt must be after the proposed action's submission time; the governor never dispatches hardware.")
+    (:meaning "independent-gate"))
+
+  (class :fund-management-activities/GovernorGateDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/decisionId)
+    (:required [:fund-management-activities/decisionId :fund-management-activities/proposedActionId :fund-management-activities/decisionOutcome :fund-management-activities/riskLevel :fund-management-activities/requiresHumanSignoff :fund-management-activities/decidedAt :fund-management-activities/operatorId])
+    (:invariant "OperatorIdentity.dataSovereigntyAttested must be true before any custody or governance action is permitted.")
+    (:meaning "verified-principal"))
+
+  (class :fund-management-activities/DocumentCustodyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/custodyId)
+    (:required [:fund-management-activities/custodyId :fund-management-activities/documentType :fund-management-activities/storageLocation :fund-management-activities/robotOperatorId :fund-management-activities/lastAccessedAt :fund-management-activities/isSealed :fund-management-activities/operatorId])
+    (:invariant "DocumentCustodyRecord.isSealed must remain true until explicitly unsealed by a governor-approved action.")
+    (:meaning "robot-managed-custody"))
+
+  (class :fund-management-activities/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:fund-management-activities/DomainGovernedArtifact])
+    (:primary-key :fund-management-activities/operatorId)
+    (:required [:fund-management-activities/operatorId :fund-management-activities/licenseNumber :fund-management-activities/jurisdiction :fund-management-activities/identityVerifiedAt :fund-management-activities/dataSovereigntyAttested :fund-management-activities/accessLevel])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A verified identity record for a qualified, licensed fund management operator with data-sovereignty guarantees."))
+
+  (relation :fund-management-activities/mandateAccruals
+    (:from :fund-management-activities/FundMandate)
+    (:to :fund-management-activities/FeeAccrualRecord)
+    (:foreign-key :fund-management-activities/mandateId))
+
+  (relation :fund-management-activities/mandateComplianceReports
+    (:from :fund-management-activities/FundMandate)
+    (:to :fund-management-activities/GuidelineComplianceReport)
+    (:foreign-key :fund-management-activities/mandateId))
+
+  (relation :fund-management-activities/governorDecisions
+    (:from :fund-management-activities/GovernorGateDecision)
+    (:to :fund-management-activities/FundMandate)
+    (:foreign-key :fund-management-activities/decisionId))
+
+  (relation :fund-management-activities/operatorCustodies
+    (:from :fund-management-activities/OperatorIdentity)
+    (:to :fund-management-activities/DocumentCustodyRecord)
+    (:foreign-key :fund-management-activities/operatorId))
+
+  (relation :fund-management-activities/operatorGovernance
+    (:from :fund-management-activities/OperatorIdentity)
+    (:to :fund-management-activities/GovernorGateDecision)
+    (:foreign-key :fund-management-activities/operatorId))
+
+  (action :fund-management-activities/compute-fee-accrual
+    (:target :fund-management-activities/FeeAccrualRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the fee_accrual WASM kernel to compute management fee accrual for a given period based on NAV and mandate terms."))
+
+  (action :fund-management-activities/gate-governance-decision
+    (:target :fund-management-activities/GovernorGateDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed operation to the FundManagementGovernor for independent gating; high and safety-critical actions require human sign-off."))
+
+  (action :fund-management-activities/generate-compliance-report
+    (:target :fund-management-activities/GuidelineComplianceReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates a sector/stage concentration compliance report for a reporting period against fund guidelines."))
+
+  (action :fund-management-activities/register-operator-identity
+    (:target :fund-management-activities/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a qualified, licensed operator with verified identity and data-sovereignty attestation."))
+
+  (action :fund-management-activities/seal-document-custody
+    (:target :fund-management-activities/DocumentCustodyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Instructs the document-custody robot to place a document in sealed physical custody under governor oversight."))
+
+)
