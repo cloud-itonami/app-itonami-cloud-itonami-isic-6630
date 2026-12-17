@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DocumentCustodyRecord } from './DocumentCustodyRecord.js';
-import type { GovernorGateDecision } from './GovernorGateDecision.js';
+import type { Isic6630SchemeEntry } from './Isic6630SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorIdentity {
+export namespace Isic6630Receipt {
   export type PropertyKeys =
-    | 'accessLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dataSovereigntyAttested'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityVerifiedAt'
-    | 'jurisdiction'
-    | 'licenseNumber'
-    | 'operatorId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly custodyRecords: DocumentCustodyRecord.ObjectSet;
-    readonly governanceDecisions: GovernorGateDecision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6630SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccessLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accessLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DataSovereigntyAttested'
-     */
-    readonly dataSovereigntyAttested: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace OperatorIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityVerifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityVerifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RootCid'
      */
-    readonly operatorId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace OperatorIdentity {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorIdentity, OperatorIdentity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6630Receipt, Isic6630Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorIdentity.Props = keyof OperatorIdentity.Props,
-  > = $Osdk.Instance<OperatorIdentity, OPTIONS, K>;
+    K extends keyof Isic6630Receipt.Props = keyof Isic6630Receipt.Props,
+  > = $Osdk.Instance<Isic6630Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorIdentity.Props = keyof OperatorIdentity.Props,
+    K extends keyof Isic6630Receipt.Props = keyof Isic6630Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorIdentity extends $ObjectTypeDefinition {
+export interface Isic6630Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorIdentity';
-  primaryKeyApiName: 'operatorId';
+  apiName: 'Isic6630Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorIdentity.ObjectSet;
-    props: OperatorIdentity.Props;
-    linksType: OperatorIdentity.Links;
-    strictProps: OperatorIdentity.StrictProps;
-    requiredProps: 'operatorId';
-    apiName: 'OperatorIdentity';
-    description: 'A verified identity record for a qualified, licensed fund management operator with data-sovereignty guarantees.';
-    displayName: 'Operator Identity';
+    objectSet: Isic6630Receipt.ObjectSet;
+    props: Isic6630Receipt.Props;
+    linksType: Isic6630Receipt.Links;
+    strictProps: Isic6630Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6630Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6630.';
+    displayName: 'ISIC-6630 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,30 @@ export interface OperatorIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      custodyRecords: $ObjectMetadata.Link<DocumentCustodyRecord, true>;
-      governanceDecisions: $ObjectMetadata.Link<GovernorGateDecision, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6630SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operatorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccessLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      accessLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DataSovereigntyAttested'
-       */
-      dataSovereigntyAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface OperatorIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityVerifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      identityVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'ReceiptId'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RootCid'
        */
-      operatorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface OperatorIdentity extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorIdentity';
+    rid: 'ri.Isic6630Receipt';
     status: 'ACTIVE';
-    titleProperty: 'operatorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorIdentity = {
+export const Isic6630Receipt = {
   type: 'object',
-  apiName: 'OperatorIdentity',
+  apiName: 'Isic6630Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operatorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorIdentity',
+    rid: 'ri.Isic6630Receipt',
   },
-} satisfies OperatorIdentity & { internalDoNotUseMetadata: { rid: string } } as OperatorIdentity;
+} satisfies Isic6630Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6630Receipt;

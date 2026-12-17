@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace computeFeeAccrual {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    accrualDate: {
-      displayName: 'AccrualDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    accrualId: {
-      displayName: 'AccrualId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    accrualPeriod: {
-      displayName: 'AccrualPeriod';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    accruedAmount: {
-      displayName: 'AccruedAmount';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,23 +59,35 @@ export namespace computeFeeAccrual {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'integer';
     };
-    mandateId: {
-      displayName: 'MandateId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    navBasis: {
-      displayName: 'NavBasis';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +104,16 @@ export namespace computeFeeAccrual {
   };
 
   /**
-   * Invokes the fee_accrual WASM kernel to compute management fee accrual for a given period based on NAV and mandate terms.
+   * Deterministically register a ISIC-6630 concept node from the official codebook.
    */
   export interface Params {
-    readonly accrualDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly accrualId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly accrualPeriod: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly accruedAmount: ActionParam.PrimitiveType<'double'>;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +123,15 @@ export namespace computeFeeAccrual {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly mandateId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly navBasis?: ActionParam.PrimitiveType<'double'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace computeFeeAccrual {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Invokes the fee_accrual WASM kernel to compute management fee accrual for a given period based on NAV and mandate terms.
+     * Deterministically register a ISIC-6630 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: computeFeeAccrual.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<computeFeeAccrual.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Invokes the fee_accrual WASM kernel to compute management fee accrual for a given period based on NAV and mandate terms.
+ * Deterministically register a ISIC-6630 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} accrualDate
- * @param {ActionParam.PrimitiveType<"string">} accrualId
- * @param {ActionParam.PrimitiveType<"string">} accrualPeriod
- * @param {ActionParam.PrimitiveType<"double">} accruedAmount
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} [mandateId]
- * @param {ActionParam.PrimitiveType<"double">} [navBasis]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface computeFeeAccrual extends ActionDefinition<computeFeeAccrual.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'computeFeeAccrual';
-    description: 'Invokes the fee_accrual WASM kernel to compute management fee accrual for a given period based on NAV and mandate terms.';
-    displayName: 'Compute Fee Accrual';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-6630 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      FeeAccrualRecord: {
+      Isic6630ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: computeFeeAccrual.ParamsDefinition;
-    rid: 'ri.action.compute-fee-accrual';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'compute-fee-accrual';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: computeFeeAccrual.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'computeFeeAccrual';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'compute-fee-accrual';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const computeFeeAccrual: computeFeeAccrual = {
-  apiName: 'computeFeeAccrual',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'compute-fee-accrual',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
