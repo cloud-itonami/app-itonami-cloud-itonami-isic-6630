@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FundMandate } from './FundMandate.js';
+import type { Isic6630SchemeEntry } from './Isic6630SchemeEntry.js';
+import type { Isic6630CrosswalkEdge } from './Isic6630CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,51 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FeeAccrualRecord {
+export namespace Isic6630ConceptNode {
   export type PropertyKeys =
-    | 'accrualDate'
-    | 'accrualId'
-    | 'accrualPeriod'
-    | 'accruedAmount'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'mandateId'
-    | 'navBasis'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mandate: $SingleLinkAccessor<FundMandate>;
+    readonly crosswalkEdges: Isic6630CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6630SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccrualDate'
+     *   display name: 'CanonicalLabel'
      */
-    readonly accrualDate: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccrualId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accrualId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccrualPeriod'
+     *   display name: 'ClassificationCode'
      */
-    readonly accrualPeriod: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AccruedAmount'
+     *   display name: 'ConceptNodeId'
      */
-    readonly accruedAmount: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +91,33 @@ export namespace FeeAccrualRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MandateId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly mandateId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NavBasis'
+     *   display name: 'ParentConceptCode'
      */
-    readonly navBasis: $PropType['double'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace FeeAccrualRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FeeAccrualRecord, FeeAccrualRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6630ConceptNode, Isic6630ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FeeAccrualRecord.Props = keyof FeeAccrualRecord.Props,
-  > = $Osdk.Instance<FeeAccrualRecord, OPTIONS, K>;
+    K extends keyof Isic6630ConceptNode.Props = keyof Isic6630ConceptNode.Props,
+  > = $Osdk.Instance<Isic6630ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FeeAccrualRecord.Props = keyof FeeAccrualRecord.Props,
+    K extends keyof Isic6630ConceptNode.Props = keyof Isic6630ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FeeAccrualRecord extends $ObjectTypeDefinition {
+export interface Isic6630ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FeeAccrualRecord';
-  primaryKeyApiName: 'accrualId';
+  apiName: 'Isic6630ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FeeAccrualRecord.ObjectSet;
-    props: FeeAccrualRecord.Props;
-    linksType: FeeAccrualRecord.Links;
-    strictProps: FeeAccrualRecord.StrictProps;
-    requiredProps: 'accrualId';
-    apiName: 'FeeAccrualRecord';
-    description: 'A ledger entry recording management fee accrual for a given period, computed by the fee_accrual WASM kernel.';
-    displayName: 'Fee Accrual Record';
+    objectSet: Isic6630ConceptNode.ObjectSet;
+    props: Isic6630ConceptNode.Props;
+    linksType: Isic6630ConceptNode.Links;
+    strictProps: Isic6630ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6630ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6630 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,42 +169,43 @@ export interface FeeAccrualRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mandate: $ObjectMetadata.Link<FundMandate, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6630CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6630SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accrualId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccrualDate'
+       *   display name: 'CanonicalLabel'
        */
-      accrualDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccrualId'
+       *   display name: 'CanonicalTargetId'
        */
-      accrualId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccrualPeriod'
+       *   display name: 'ClassificationCode'
        */
-      accrualPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AccruedAmount'
+       *   display name: 'ConceptNodeId'
        */
-      accruedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +233,33 @@ export interface FeeAccrualRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'HierarchyDepth'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MandateId'
+       *   display name: 'OntologyVerificationState'
        */
-      mandateId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NavBasis'
+       *   display name: 'ParentConceptCode'
        */
-      navBasis: $PropertyDef<'double', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface FeeAccrualRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FeeAccrualRecord';
+    rid: 'ri.Isic6630ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'accrualId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FeeAccrualRecord = {
+export const Isic6630ConceptNode = {
   type: 'object',
-  apiName: 'FeeAccrualRecord',
+  apiName: 'Isic6630ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accrualId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FeeAccrualRecord',
+    rid: 'ri.Isic6630ConceptNode',
   },
-} satisfies FeeAccrualRecord & { internalDoNotUseMetadata: { rid: string } } as FeeAccrualRecord;
+} satisfies Isic6630ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6630ConceptNode;
